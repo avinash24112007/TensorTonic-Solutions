@@ -5,15 +5,13 @@ def rotate_around_z(points: list, theta: float) -> np.ndarray:
     Returns a NumPy array with the same shape as points.
     """
     # Write code here
-    points = np.asarray(points, dtype=float)
-    # if points.ndim == 1:
-        
-    x = points[..., 0]
-    y = points[..., 1]
-    z = points[..., 2]
+    p = np.array(points)
+    x = p[..., 0]
+    y = p[..., 1]
+    z = p[..., 2]
+    cos = np.cos(theta)
+    sin= np.sin(theta)
+    xd = x*cos-y*sin
+    yd = x*sin+y*cos
 
-    xdash = x*np.cos(theta) - y*np.sin(theta)
-    ydash = x*np.sin(theta) + y*np.cos(theta)
-
-    return np.stack([xdash, ydash, z], axis=-1)
-    
+    return np.stack([xd, yd, z],axis=-1)
